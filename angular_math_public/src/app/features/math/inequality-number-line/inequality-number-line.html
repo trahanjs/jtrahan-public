@@ -1,0 +1,111 @@
+<section
+  #numberLine
+  class="number-line"
+  aria-label="Inequality number line"
+  tabindex="0"
+  [style.--tick-count]="tickValues().length"
+  (keydown)="onKeyboardControl($event)"
+>
+  <header class="number-line-header">
+    <p class="instructions">Use arrows to move. Enter or Space toggles open/closed.</p>
+    <p class="inequality" aria-live="polite">{{ currentState().inequalityText }}</p>
+  </header>
+
+  <div class="line" aria-hidden="true"></div>
+
+  @if (selectedIndex() !== null && shadeDirection() !== null) {
+    <div
+      class="shade"
+      [class.shade-left]="shadeDirection() === 'left'"
+      [class.shade-right]="shadeDirection() === 'right'"
+      [style.--point-ratio]="selectedRatio()"
+      aria-hidden="true"
+    ></div>
+  }
+
+  @for (value of tickValues(); track $index; let index = $index) {
+    <button
+      type="button"
+      class="tick"
+      [style.--tick-index]="index"
+      [attr.aria-label]="'Select ' + value"
+      [class.active]="selectedIndex() === index"
+      (click)="selectTick(index)"
+    >
+      <span class="tick-mark"></span>
+      <span class="tick-label">{{ value }}</span>
+    </button>
+  }
+
+  @if (selectedIndex() !== null) {
+    <button
+      type="button"
+      class="circle"
+      [class.open]="!isClosed()"
+      [style.--point-ratio]="selectedRatio()"
+      [attr.aria-label]="isClosed()
+        ? 'Closed circle at ' + selectedValue()
+        : 'Open circle at ' + selectedValue()"
+      (pointerdown)="startCircleDrag($event)"
+      (pointermove)="moveCircle($event, numberLine)"
+      (pointerup)="stopCircleDrag($event)"
+      (pointercancel)="stopCircleDrag($event)"
+      (click)="toggleCircle()"
+    ></button>
+  }
+
+  <button
+    type="button"
+    class="shade-arrow left-arrow"
+    [class.active]="shadeDirection() === 'left'"
+    [disabled]="!canShade()"
+    aria-label="Shade to the left"
+    (click)="setShade('left')"
+  >
+    ‹
+  </button>
+
+  <button
+    type="button"
+    class="shade-arrow right-arrow"
+    [class.active]="shadeDirection() === 'right'"
+    [disabled]="!canShade()"
+    aria-label="Shade to the right"
+    (click)="setShade('right')"
+  >
+    ›
+  </button>
+
+  <div class="controls">
+    <button type="button" class="control-button" (click)="moveSelection(-1)">
+      Step Left
+    </button>
+    <button type="button" class="control-button" (click)="moveSelection(1)">
+      Step Right
+    </button>
+    <button type="button" class="control-button" (click)="clearSelection()">
+      Clear Point
+    </button>
+    <button type="button" class="control-button" (click)="reset()">
+      Reset
+    </button>
+
+    <form
+      class="center-value-form"
+      (submit)="setCenterValue(centerValueInput.value); $event.preventDefault()"
+    >
+      <label class="center-value-label" for="center-value-input">Center Value</label>
+      <input
+        #centerValueInput
+        id="center-value-input"
+        type="number"
+        class="center-value-input"
+        inputmode="numeric"
+        step="1"
+        [value]="centerTickValue()"
+        aria-label="Center value for number line"
+      />
+      <button type="submit" class="control-button">Set Center</button>
+    </form>
+  </div>
+</section>

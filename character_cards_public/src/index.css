@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Work+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --gold: #eed494;
+  --ink: #efe7d7;
+  --ink-soft: #cabf9f;
+  --midnight-1: #0d121a;
+  --midnight-2: #1c2634;
+  --panel-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Work Sans', 'Trebuchet MS', 'Verdana', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -20%, #30445f 0%, transparent 50%),
+    radial-gradient(900px 500px at 100% 0%, #6f4e2a 0%, transparent 42%),
+    linear-gradient(155deg, var(--midnight-1), var(--midnight-2));
+}
+
+h1,
+h2,
+h3,
+legend {
+  margin: 0;
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+}
+
+#root {
+  max-width: 1260px;
+  margin: 0 auto;
+  min-height: 100vh;
+  filter: drop-shadow(var(--panel-shadow));
+}

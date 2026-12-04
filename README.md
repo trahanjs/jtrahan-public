@@ -1,5 +1,17 @@
 # Cube and Deck Builder
 
+## Public/Private Layout
+
+This repository now uses a split layout:
+
+- Public-ready projects:
+	- `deckbuilder_public/`
+	- `angular_math_public/`
+	- `character_cards_public/`
+- Local interview practice (ignored from git):
+	- `interview_practice/angular_practice/`
+	- `interview_practice/react_practice/`
+
 A lightweight Magic: The Gathering deck-building and collection-analysis utility designed to turn a local card inventory and a commander/theme input file into usable deck and cube output data. The project is built to support both a terminal-first workflow and a browser-based interface, so the underlying build logic can be used either from the command line or through a small web app.
 
 ## What it does

@@ -1,0 +1,36 @@
+<section #board class="sorting-board" aria-label="Sorting cards board">
+  <div class="open-space-heading">Open space</div>
+
+  @for (category of categories(); track category.id) {
+    <section
+      class="category-region"
+      [class.filled]="hasCardsInCategory(category.id)"
+      [style.left.%]="category.zone.xStart * 100"
+      [style.width.%]="(category.zone.xEnd - category.zone.xStart) * 100"
+      [style.top.%]="category.zone.yStart * 100"
+      [style.height.%]="(category.zone.yEnd - category.zone.yStart) * 100"
+      [attr.aria-label]="category.label + ' drop region'"
+    >
+      <h2 class="category-title">{{ category.label }}</h2>
+      <div class="category-drop-zone" aria-hidden="true"></div>
+    </section>
+  }
+
+  @for (card of cards(); track card.id) {
+    <button
+      type="button"
+      class="sort-card"
+      [style.left.px]="card.position.x"
+      [style.top.px]="card.position.y"
+      [style.width.px]="cardWidth"
+      [style.height.px]="cardHeight"
+      [attr.aria-label]="card.label + ' draggable card'"
+      (pointerdown)="startCardDrag($event, card.id)"
+      (pointermove)="moveCard($event, board, card.id)"
+      (pointerup)="stopCardDrag($event, board, card.id)"
+      (pointercancel)="stopCardDrag($event, board, card.id)"
+    >
+      <div class="card-shape" [class]="'card-shape ' + card.shapeClass" aria-hidden="true"></div>
+    </button>
+  }
+</section>

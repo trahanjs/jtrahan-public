@@ -17,3 +17,10 @@ outputs/*.json
 # local backups
 *.bak
 *.tmp
+
+# frontend build artifacts
+dist/
+.angular/
+
+# local-only workspaces not intended for this public repo root
+interview_practice/

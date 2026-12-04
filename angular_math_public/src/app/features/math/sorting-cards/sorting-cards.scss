@@ -1,0 +1,104 @@
+.sorting-board {
+  position: relative;
+  width: min(980px, 94vw);
+  height: 560px;
+  margin: 2.5rem auto;
+  border: 2px dashed #9ca3af;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 16% 16%, rgba(14, 116, 144, 0.12), transparent 44%),
+    linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+.category-region {
+  position: absolute;
+  border: 2px solid #64748b;
+  border-radius: 14px;
+  background: rgba(226, 232, 240, 0.45);
+}
+
+.category-region.filled {
+  border-color: #0369a1;
+  background: rgba(186, 230, 253, 0.5);
+}
+
+.category-title {
+  margin: 14px 16px 8px;
+  font-size: 0.95rem;
+  color: #0f172a;
+  letter-spacing: 0.01em;
+}
+
+.category-drop-zone {
+  position: absolute;
+  inset: 44px 12px 12px;
+  border: 2px dashed #94a3b8;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.open-space-heading {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #334155;
+  letter-spacing: 0.02em;
+}
+
+.sort-card {
+  position: absolute;
+  z-index: 2;
+  border: 2px solid #0f172a;
+  border-radius: 14px;
+  background: white;
+  color: #0f172a;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  display: grid;
+  place-items: center;
+}
+
+.sort-card:active {
+  cursor: grabbing;
+}
+
+.card-shape {
+  display: block;
+}
+
+.shape-equilateral-triangle-red {
+  width: 44px;
+  height: 38px;
+  background: #dc2626;
+  clip-path: polygon(50% 2%, 4% 98%, 96% 98%);
+}
+
+.shape-square-red {
+  width: 42px;
+  height: 42px;
+  background: #dc2626;
+}
+
+.shape-circle-blue {
+  width: 44px;
+  height: 44px;
+  background: #1d4ed8;
+  border-radius: 50%;
+}
+
+.shape-right-triangle-blue {
+  width: 44px;
+  height: 44px;
+  background: #1d4ed8;
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.shape-rectangle-green {
+  width: 52px;
+  height: 32px;
+  background: #16a34a;
+}
