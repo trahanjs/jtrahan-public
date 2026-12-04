@@ -1,63 +1,51 @@
-# Angular Interview Lab
+# Angular Math Public
 
-Small Angular exercises used for interview prep, focused on clean component architecture, interaction design, and testability.
+Focused Angular exercises that demonstrate interactive math UI behavior, component architecture, and testable state-driven design.
 
-This public version intentionally includes only the polished math features.
+This public project intentionally includes only polished math features.
 
-## Lessons Included
+## Included Lessons
 
-Implemented routes:
+- Inequality Number Line
+	- Route: /lessons/inequality-number-line
+	- Folder: src/app/features/math/inequality-number-line/
+- Sorting Cards
+	- Route: /lessons/sorting-cards
+	- Folder: src/app/features/math/sorting-cards/
 
-- `/lessons/inequality-number-line`
-- `/lessons/sorting-cards`
+## What This Demonstrates
 
-Feature paths:
+- Standalone Angular component patterns with route-based feature isolation
+- Signal-based state modeling for interaction-heavy UIs
+- Pointer and drag interaction logic with clamping and boundary rules
+- Behavior-focused unit tests for core interactions
 
-- `src/app/features/math/inequality-number-line/`
-- `src/app/features/math/sorting-cards/`
+## Local Development
 
-### Behavior
+Prerequisites:
 
-- Static tick values are declared in code (`[-2, -1, 0, 1, 2]`).
-- Clicking a tick places a closed endpoint circle.
-- Clicking the circle toggles closed/open endpoint state.
-- Dragging the circle moves it across valid ticks only.
-- Left and right ghost arrows are mutually exclusive shading controls.
+- Node.js 18+
+- npm
 
-## Getting Started
-
-Install dependencies:
+Install and run:
 
 ```bash
 npm install
-```
-
-Start dev server:
-
-```bash
 npm start
 ```
 
 Then open:
 
-- `http://localhost:4200/lessons/inequality-number-line`
-- `http://localhost:4200/lessons/sorting-cards`
+- http://localhost:4200/lessons/inequality-number-line
+- http://localhost:4200/lessons/sorting-cards
 
 ## Scripts
 
-Build:
+- Start dev server: npm start
+- Build production bundle: npm run build
+- Run tests: npm test -- --watch=false
 
-```bash
-npm run build
-```
-
-Run tests:
-
-```bash
-npm test -- --watch=false
-```
-
-## Project Structure
+## High-Level Structure
 
 ```text
 src/app/
@@ -69,14 +57,7 @@ src/app/
 			sorting-cards/
 ```
 
-## Interview Talking Points
-
-- Standalone component design with isolated feature routing.
-- Pointer-event drag interactions with boundary clamping.
-- Template control flow using `@for` and `@if`.
-- Focused unit tests for component behavior.
-
 ## Notes
 
-- This workspace intentionally keeps educational features isolated by route instead of mixing unrelated domains in one page.
-- Additional lessons can follow the same pattern under `src/app/features/`.
+- Non-math interview practice components are excluded from this public folder by design.
+- New math lessons can follow the same route-isolated feature structure.
