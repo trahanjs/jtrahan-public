@@ -12,6 +12,11 @@ This repository now uses a split layout:
 	- `interview_practice/angular_practice/`
 	- `interview_practice/react_practice/`
 
+## Deckbuilder Location
+
+Deckbuilder source, data, tests, and web app now live in `deckbuilder_public/`.
+The deckbuilder documentation below describes that project and should be read relative to that folder.
+
 A lightweight Magic: The Gathering deck-building and collection-analysis utility designed to turn a local card inventory and a commander/theme input file into usable deck and cube output data. The project is built to support both a terminal-first workflow and a browser-based interface, so the underlying build logic can be used either from the command line or through a small web app.
 
 ## What it does

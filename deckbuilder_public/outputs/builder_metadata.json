@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:16:53.318Z",
+  "generatedAt": "2026-12-04T18:29:31.180Z",
   "commanders": {
     "teval": {
       "name": "Teval",
@@ -608,20 +608,8 @@
   },
   "defaultConfigurations": [
     {
-      "selectedGroup": "new_primary_4",
-      "selectedCommander": "new_primary_4"
-    },
-    {
-      "selectedGroup": "new_primary_5",
-      "selectedCommander": "new_primary_5"
-    },
-    {
-      "selectedGroup": "new_primary_6",
-      "selectedCommander": "new_primary_6"
-    },
-    {
       "selectedGroup": "new_primary_wedges",
-      "selectedCommander": "new_primary_wedges"
+      "selectedCommander": "single"
     }
   ]
 }

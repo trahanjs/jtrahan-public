@@ -169,11 +169,11 @@ const BUILDER_DEFAULT_OUT_COMMANDER_LIST = {
 };
 
 const BUILDER_DEFAULT_CONFIGURATION_SETS = [
-  //{ selectedGroup: 'new_primary_wedges', selectedCommander: 'single' }
-  { selectedGroup: 'new_primary_4', selectedCommander: 'new_primary_4' },
-  { selectedGroup: 'new_primary_5', selectedCommander: 'new_primary_5' },
-  { selectedGroup: 'new_primary_6', selectedCommander: 'new_primary_6' },
-  { selectedGroup: 'new_primary_wedges', selectedCommander: 'new_primary_wedges' }
+  { selectedGroup: 'new_primary_wedges', selectedCommander: 'single' }
+  //{ selectedGroup: 'new_primary_4', selectedCommander: 'new_primary_4' },
+  //{ selectedGroup: 'new_primary_5', selectedCommander: 'new_primary_5' },
+  //{ selectedGroup: 'new_primary_6', selectedCommander: 'new_primary_6' },
+  //{ selectedGroup: 'new_primary_wedges', selectedCommander: 'new_primary_wedges' }
 ];
 
 module.exports = {
