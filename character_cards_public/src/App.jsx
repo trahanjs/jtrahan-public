@@ -8,7 +8,11 @@ import {
   SPECIES_COMPONENTS,
 } from './data/filterConfig'
 
-const MODE_OPTIONS = ['at least', 'at most', 'exactly']
+const MODE_OPTIONS = [
+  { value: 'exactly', label: 'Exactly' },
+  { value: 'at least', label: 'At Least' },
+  { value: 'at most', label: 'At Most' },
+]
 
 const SORT_OPTIONS = [
   { value: 'name', label: 'Name (A-Z)' },
@@ -21,12 +25,12 @@ const SORT_OPTIONS = [
 ]
 
 const THEME_DISPLAY_LABELS = {
-  Faith: 'Faith - White',
-  Wild: 'Wild - Green',
-  Book: 'Book - Blue',
-  Song: 'Song - Black',
-  Storm: 'Storm - Red',
-  Forge: 'Forge - Colorless',
+  Faith: 'White',
+  Wild: 'Green',
+  Book: 'Blue',
+  Song: 'Black',
+  Storm: 'Red',
+  Forge: 'Colorless',
 }
 
 const THEME_STYLE_CLASSES = {
@@ -49,25 +53,32 @@ function FilterGroup({
   onModeChange,
   getOptionLabel,
   getOptionClass,
+  preserveOrder = false,
 }) {
-  const sortedOptions = [...options].sort((a, b) => a.localeCompare(b))
+  const sortedOptions = preserveOrder
+    ? [...options]
+    : [...options].sort((a, b) => a.localeCompare(b))
 
   return (
     <fieldset className="filter-group">
       <legend>{title}</legend>
-      {mode && onModeChange ? (
+      {mode ? (
         <div className="mode-toggle" role="group" aria-label={`${title} matching mode`}>
-          {MODE_OPTIONS.map((modeOption) => (
+          {onModeChange ? MODE_OPTIONS.map((modeOption) => (
             <button
-              key={modeOption}
+              key={modeOption.value}
               type="button"
-              className={mode === modeOption ? 'active' : ''}
-              aria-pressed={mode === modeOption}
-              onClick={() => onModeChange(modeOption)}
+              className={mode === modeOption.value ? 'active' : ''}
+              aria-pressed={mode === modeOption.value}
+              onClick={() => onModeChange(modeOption.value)}
             >
-              {modeOption}
+              {modeOption.label}
             </button>
-          ))}
+          )) : (
+            <span className="mode-static" aria-label={`${title} matching mode is At Most`}>
+              At Most
+            </span>
+          )}
         </div>
       ) : null}
       <div className="group-actions">
@@ -81,18 +92,26 @@ function FilterGroup({
       <div className="filter-options">
         {sortedOptions.map((option) => {
           const id = `${title}-${option}`
+          const optionLabel = getOptionLabel ? getOptionLabel(option) : option
+          const optionClass = getOptionClass ? getOptionClass(option) : ''
           return (
-            <label key={option} htmlFor={id}>
+            <label
+              key={option}
+              htmlFor={id}
+              className={optionClass ? `theme-filter-option ${optionClass}` : undefined}
+            >
               <input
                 id={id}
                 type="checkbox"
                 checked={selected.includes(option)}
                 onChange={() => onToggle(option)}
+                className={optionClass ? `theme-checkbox ${optionClass}` : undefined}
               />
               <span
-                className={getOptionClass ? `theme-option ${getOptionClass(option)}` : undefined}
+                className={optionClass ? `theme-option ${optionClass}` : undefined}
+                title={optionLabel}
               >
-                {getOptionLabel ? getOptionLabel(option) : option}
+                {optionLabel}
               </span>
             </label>
           )
@@ -208,12 +227,12 @@ function getSortValue(character, sortBy) {
 
 function App() {
   const [filters, setFilters] = useState(createEmptyFilters())
-  const [sortBy, setSortBy] = useState('name')
+  const [sortBy, setSortBy] = useState('world')
   const [cardsPerRow, setCardsPerRow] = useState(4)
   const [showCardDetails, setShowCardDetails] = useState(true)
   const [matchModes, setMatchModes] = useState({
-    species: 'at least',
-    theme: 'at least',
+    species: 'exactly',
+    theme: 'exactly',
   })
 
   const filteredCharacters = useMemo(
@@ -301,7 +320,7 @@ function App() {
         <p className="eyebrow">Campaign Atlas</p>
         <h1>Character Card Browser</h1>
         <p>
-          Start with 18 characters now, then keep expanding your gallery as your worlds grow.
+          Use filters to narrow down the characters displayed.
         </p>
       </header>
 
@@ -318,7 +337,7 @@ function App() {
                 onToggle={(value) => toggleFilterSelection(key, value)}
                 onSelectAll={() => selectAllInCategory(key)}
                 onClear={() => clearCategory(key)}
-                mode={key === 'species' || key === 'theme' ? matchModes[key] : undefined}
+                mode={key === 'species' || key === 'theme' ? matchModes[key] : 'at most'}
                 onModeChange={
                   key === 'species' || key === 'theme'
                     ? (mode) => setMatchMode(key, mode)
@@ -334,6 +353,7 @@ function App() {
                     ? (value) => getThemeStyleClass(value)
                     : undefined
                 }
+                preserveOrder={key === 'theme'}
               />
             ))}
 

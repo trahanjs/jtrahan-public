@@ -95,6 +95,20 @@
   color: var(--gold);
 }
 
+.mode-static {
+  border: 1px solid rgba(238, 212, 148, 0.35);
+  border-radius: 999px;
+  padding: 0.18rem 0.5rem;
+  background: rgba(238, 212, 148, 0.04);
+  color: rgba(238, 212, 148, 0.78);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: default;
+  user-select: none;
+}
+
 .group-actions {
   display: flex;
   gap: 0.45rem;
@@ -129,10 +143,26 @@
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
+  min-width: 0;
+}
+
+.filter-options label span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .theme-option {
   font-weight: 600;
+}
+
+.theme-filter-option input[type='checkbox'] {
+  outline: 1.5px solid var(--theme-outline, rgba(238, 212, 148, 0.5));
+  outline-offset: 1px;
+  border-radius: 3px;
+  accent-color: var(--theme-accent, var(--gold));
 }
 
 .theme-row {
@@ -155,39 +185,51 @@
 }
 
 .theme-white {
-  color: #fff2cf;
-  border-color: rgba(255, 242, 207, 0.5);
-  background: rgba(255, 242, 207, 0.12);
+  --theme-accent: #f5df9d;
+  --theme-outline: #f0d384;
+  color: #fff1be;
+  border-color: rgba(245, 223, 157, 0.75);
+  background: rgba(185, 145, 46, 0.34);
 }
 
 .theme-green {
-  color: #9ff3b6;
-  border-color: rgba(159, 243, 182, 0.45);
-  background: rgba(81, 157, 103, 0.2);
+  --theme-accent: #38c977;
+  --theme-outline: #46d586;
+  color: #c8ffd8;
+  border-color: rgba(70, 213, 134, 0.75);
+  background: rgba(26, 107, 62, 0.42);
 }
 
 .theme-blue {
-  color: #8ddaff;
-  border-color: rgba(141, 218, 255, 0.45);
-  background: rgba(56, 122, 168, 0.24);
+  --theme-accent: #2f8dff;
+  --theme-outline: #5da8ff;
+  color: #d7ecff;
+  border-color: rgba(93, 168, 255, 0.75);
+  background: rgba(26, 73, 140, 0.45);
 }
 
 .theme-black {
-  color: #d7c6ef;
-  border-color: rgba(215, 198, 239, 0.45);
-  background: rgba(88, 72, 112, 0.28);
+  --theme-accent: #8056bb;
+  --theme-outline: #9e74d6;
+  color: #efe3ff;
+  border-color: rgba(158, 116, 214, 0.75);
+  background: rgba(79, 49, 118, 0.48);
 }
 
 .theme-red {
-  color: #ffaaa2;
-  border-color: rgba(255, 170, 162, 0.45);
-  background: rgba(171, 76, 69, 0.23);
+  --theme-accent: #e64545;
+  --theme-outline: #f16a6a;
+  color: #ffd9d9;
+  border-color: rgba(241, 106, 106, 0.78);
+  background: rgba(136, 34, 34, 0.46);
 }
 
 .theme-colorless {
-  color: #d8e0ea;
-  border-color: rgba(216, 224, 234, 0.4);
-  background: rgba(148, 162, 177, 0.2);
+  --theme-accent: #8b7967;
+  --theme-outline: #a48f78;
+  color: #efe4d5;
+  border-color: rgba(164, 143, 120, 0.78);
+  background: rgba(106, 83, 63, 0.48);
 }
 
 .actions-row {

@@ -12,8 +12,8 @@ export const FILTER_LABELS = {
 export const FILTER_OPTIONS = {
   species: ['Aasimar', 'Beastfolk', 'Dragonborn', 'Dwarf', 'Elemental', 'Elf', 'Elf-Orc', 'Gnome', 'Goliath', 'Half-Elf', 'Half-Orc', 'Halfling', 'Human', 'Merfolk', 'Orc', 'Tiefling'],
   role: ['Artificer', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Paladin', 'Ranger', 'Rogue', 'Sorcerer', 'Warlock', 'Wizard'],
-  world: ['Aethryn', 'Avara', 'Commandia', 'Dragonia', 'Eidara', 'Eryndor', 'Prismara', 'Tenisles', 'Trajan'],
-  theme: ['Faith', 'Wild', 'Book', 'Song', 'Storm', 'Forge'],
+  world: ['PairHeros', 'SixNation', 'Commanders', 'Dragons', 'ThemeChoice', 'FourColor', 'PairTriplets', 'TenIsles'],
+  theme: ['Faith', 'Book', 'Song', 'Storm', 'Wild', 'Forge'],
   culture: ['East Asian', 'South Asian', 'East European', 'West European', 'African', 'Central American'],
   gender: ['Male', 'Female'],
 }
