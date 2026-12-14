@@ -10,7 +10,7 @@ export const FILTER_LABELS = {
 }
 
 export const FILTER_OPTIONS = {
-  species: ['Aasimar', 'Beastfolk', 'Dragonborn', 'Dwarf', 'Elemental', 'Elf', 'Elf-Orc', 'Gnome', 'Goliath', 'Half-Elf', 'Half-Orc', 'Halfling', 'Human', 'Merfolk', 'Orc', 'Tiefling'],
+  species: ['Aasimar', 'Beastfolk', 'Dragonborn', 'Dwarf', 'Elemental', 'Elf', 'Gnome', 'Goliath', 'Half-Elf', 'Half-Orc', 'Halfling', 'Human', 'Merfolk', 'Tiefling'  /*, 'Elf-Orc', 'Orc'*/],
   role: ['Artificer', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Paladin', 'Ranger', 'Rogue', 'Sorcerer', 'Warlock', 'Wizard'],
   world: ['PairHeros', 'SixNation', 'Commanders', 'Dragons', 'ThemeChoice', 'FourColor', 'PairTriplets', 'TenIsles'],
   theme: ['Faith', 'Book', 'Song', 'Storm', 'Wild', 'Forge'],
@@ -21,7 +21,7 @@ export const FILTER_OPTIONS = {
 export const SPECIES_COMPONENTS = {
   'Half-Elf': ['Elf', 'Human'],
   'Half-Orc': ['Human', 'Orc'],
-  'Elf-Orc': ['Elf', 'Orc'],
+  //'Elf-Orc': ['Elf', 'Orc'],
 }
 
 export const SPECIES_CODE_TO_NAME = {
