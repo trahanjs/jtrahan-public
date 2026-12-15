@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import './App.css'
-import { CHARACTERS } from './data/characters'
+import { CHARACTERS, THEME_COMBO_RANK, getThemeComboCode } from './data/characters'
 import {
   FILTER_KEYS,
   FILTER_LABELS,
@@ -20,6 +20,7 @@ const SORT_OPTIONS = [
   { value: 'role', label: 'Class' },
   { value: 'world', label: 'World' },
   { value: 'theme', label: 'Theme' },
+  { value: 'color', label: 'Color' },
   { value: 'culture', label: 'Culture' },
   { value: 'gender', label: 'Gender' },
 ]
@@ -217,6 +218,10 @@ function compareText(a, b) {
   return a.localeCompare(b, undefined, { sensitivity: 'base' })
 }
 
+function getColorRank(character) {
+  return THEME_COMBO_RANK[getThemeComboCode(character.theme)] ?? Number.MAX_SAFE_INTEGER
+}
+
 function getSortValue(character, sortBy) {
   if (sortBy === 'theme') {
     return character.theme.join(' / ')
@@ -265,7 +270,10 @@ function App() {
         return byName !== 0 ? byName : a.id - b.id
       }
 
-      const byPrimary = compareText(getSortValue(a, sortBy), getSortValue(b, sortBy))
+      const byPrimary =
+        sortBy === 'color'
+          ? getColorRank(a) - getColorRank(b)
+          : compareText(getSortValue(a, sortBy), getSortValue(b, sortBy))
       if (byPrimary !== 0) {
         return byPrimary
       }
@@ -367,7 +375,7 @@ function App() {
 
         <section className="results-panel" aria-live="polite">
           <div className="results-header">
-            <div>
+            <div className="results-title">
               <h2>Results</h2>
               <p>
                 Showing {filteredCharacters.length} of {CHARACTERS.length}

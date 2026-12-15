@@ -25,6 +25,40 @@ const THEME_CODE_INDEX = Object.fromEntries(
   THEME_CODE_ORDER.map((code, index) => [code, index]),
 )
 
+// Custom color sort order. Reorder these 41 entries however you like.
+// Letters can be in any order (e.g. 'UW' or 'WU'); they are normalized below.
+export const THEME_COMBO_ORDER = [
+  //White dominant
+  'W', 'WB', 'GW', 'WBG', 'GUW',
+  //Blue dominant
+  'U', 'UR', 'WU', 'URW', 'WUB',
+  //Black dominant
+  'B', 'BG', 'UB', 'BGU', 'UBR',
+  //Red dominant
+  'R', 'RW', 'BR', 'RWB', 'BRG',
+  //Green dominant
+  'G', 'GU', 'RG', 'BUR', 'RGW',
+  //Colorless dominant
+  'C', 'WC', 'UC', 'BC', 'RC', 'GC',
+]
+
+// Sorts letters into canonical order so 'UW' and 'WU' are the same combo
+function normalizeComboCode(code) {
+  return [...new Set(code.toUpperCase())]
+    .sort((a, b) => THEME_CODE_INDEX[a] - THEME_CODE_INDEX[b])
+    .join('')
+}
+
+// combo code -> rank, e.g. THEME_COMBO_RANK['WU'] (keys are normalized)
+export const THEME_COMBO_RANK = Object.fromEntries(
+  THEME_COMBO_ORDER.map((combo, index) => [normalizeComboCode(combo), index]),
+)
+
+// Character theme (array of names like ['Faith', 'Book']) -> combo code ('WU')
+export function getThemeComboCode(themeNames) {
+  return themeNames.map((name) => THEME_NAME_TO_CODE[name]).join('')
+}
+
 function normalizeSpecies(speciesValue, characterName) {
   if (typeof speciesValue !== 'string') {
     throw new Error(
@@ -154,13 +188,13 @@ function normalizeTheme(themeValue, characterName) {
 }
 
 const RAW_CHARACTERS = [
-  { id: 1, name: 'Ahuatzi', species: 'HU', role: 'DR', world: 'SixNation', theme: 'UG', culture: 'CA', gender: 'M', imageUrl: '/characters/sixnation/ahuatzi.png' },
+  { id: 1, name: 'Ahuatzi', species: 'HU', role: 'DR', world: 'SixNation', theme: 'GU', culture: 'CA', gender: 'M', imageUrl: '/characters/sixnation/ahuatzi.png' },
   { id: 2, name: 'Ameyal', species: 'HU', role: 'CL', world: 'SixNation', theme: 'W', culture: 'CA', gender: 'F', imageUrl: '/characters/sixnation/amayel.png' },
   { id: 3, name: 'Ami', species: 'EL', role: 'RA', world: 'SixNation', theme: 'RG', culture: 'AF', gender: 'F', imageUrl: '/characters/sixnation/ami.png' },
   { id: 4, name: 'Bangaly', species: 'DW', role: 'FI', world: 'SixNation', theme: 'G', culture: 'AF', gender: 'M', imageUrl: '/characters/sixnation/bangaly.png' },
   { id: 5, name: 'Chloe', species: 'HE', role: 'BD', world: 'SixNation', theme: 'B', culture: 'WE', gender: 'F', imageUrl: '/characters/sixnation/chloe.png' },
   { id: 6, name: 'Dhivaran', species: 'HU', role: 'FI', world: 'SixNation', theme: 'WC', culture: 'SA', gender: 'M', imageUrl: '/characters/sixnation/dhivaran.png' },
-  { id: 7, name: 'Feraya', species: 'HE', role: 'PA', world: 'SixNation', theme: 'WG', culture: 'SA', gender: 'F', imageUrl: '/characters/sixnation/feraya.png' },
+  { id: 7, name: 'Feraya', species: 'HE', role: 'PA', world: 'SixNation', theme: 'GW', culture: 'SA', gender: 'F', imageUrl: '/characters/sixnation/feraya.png' },
   { id: 8, name: 'Finn', species: 'HU', role: 'AR', world: 'SixNation', theme: 'UC', culture: 'WE', gender: 'M', imageUrl: '/characters/sixnation/finn.png' },
   { id: 9, name: 'Ignac', species: 'DW', role: 'BB', world: 'SixNation', theme: 'R', culture: 'EE', gender: 'M', imageUrl: '/characters/sixnation/ignac.png' },
   { id: 10, name: 'Liliya', species: 'HU', role: 'PA', world: 'SixNation', theme: 'RW', culture: 'EE', gender: 'F', imageUrl: '/characters/sixnation/liliya.png' },
@@ -177,38 +211,38 @@ const RAW_CHARACTERS = [
   { id: 22, name: 'Sapphire', species: 'HU', role: 'DR', world: 'SixNation', theme: 'RG', culture: 'AF', gender: 'F', imageUrl: '/characters/sixnation/sapphire.png' },
   { id: 25, name: 'Yosef', species: 'HU', role: 'BD', world: 'SixNation', theme: 'BG', culture: 'AF', gender: 'M', imageUrl: '/characters/sixnation/yosef.png' },
 
-  { id: 26, name: 'Isla Book', species: 'HU', role: 'AR', world: 'ThemeChoice', theme: 'U', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/artificerBook.png' },
-  { id: 27, name: 'Isla Forge', species: 'HU', role: 'AR', world: 'ThemeChoice', theme: 'C', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/artificerForge.png' },
-  { id: 28, name: 'Boris Storm', species: 'DW', role: 'BB', world: 'ThemeChoice', theme: 'R', culture: 'EE', gender: 'M', imageUrl: '/characters/themechoice/barbarianStorm.png' },
-  { id: 29, name: 'Boris Wild', species: 'DW', role: 'BB', world: 'ThemeChoice', theme: 'G', culture: 'EE', gender: 'M', imageUrl: '/characters/themechoice/barbarianWild.png' },
-  { id: 30, name: 'Adowa Book', species: 'HA', role: 'BD', world: 'ThemeChoice', theme: 'U', culture: 'AF', gender: 'F', imageUrl: '/characters/themechoice/bardBook.png' },
-  { id: 31, name: 'Adowa Song', species: 'HA', role: 'BD', world: 'ThemeChoice', theme: 'B', culture: 'AF', gender: 'F', imageUrl: '/characters/themechoice/bardSong.png' },
-  { id: 32, name: 'Adowa Wild', species: 'HA', role: 'BD', world: 'ThemeChoice', theme: 'G', culture: 'AF', gender: 'F', imageUrl: '/characters/themechoice/bardWild.png' },
-  { id: 33, name: 'Sorina Faith', species: 'TI', role: 'CL', world: 'ThemeChoice', theme: 'W', culture: 'EE', gender: 'F', imageUrl: '/characters/themechoice/clericFaith.png' },
-  { id: 34, name: 'Sorina Song', species: 'TI', role: 'CL', world: 'ThemeChoice', theme: 'B', culture: 'EE', gender: 'F', imageUrl: '/characters/themechoice/clericSong.png' },
-  { id: 35, name: 'Kavya Faith', species: 'TI', role: 'DR', world: 'ThemeChoice', theme: 'W', culture: 'SA', gender: 'F', imageUrl: '/characters/themechoice/druidFaith.png' },
-  { id: 36, name: 'Kavya Storm', species: 'TI', role: 'DR', world: 'ThemeChoice', theme: 'R', culture: 'SA', gender: 'F', imageUrl: '/characters/themechoice/druidStorm.png' },
-  { id: 37, name: 'Kavya Wild', species: 'TI', role: 'DR', world: 'ThemeChoice', theme: 'G', culture: 'SA', gender: 'F', imageUrl: '/characters/themechoice/druidWild.png' },
-  { id: 38, name: 'Rowena Faith', species: 'HO', role: 'FI', world: 'ThemeChoice', theme: 'W', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/fighterFaith.png' },
-  { id: 39, name: 'Rowena Storm', species: 'HO', role: 'FI', world: 'ThemeChoice', theme: 'R', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/fighterStorm.png' },
-  { id: 40, name: 'Rowena Forge', species: 'HO', role: 'FI', world: 'ThemeChoice', theme: 'C', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/fighterForge.png' },
-  { id: 41, name: 'Li Wei Book', species: 'HU', role: 'MO', world: 'ThemeChoice', theme: 'U', culture: 'EA', gender: 'M', imageUrl: '/characters/themechoice/monkBook.png' },
-  { id: 42, name: 'Li Wei Forge', species: 'HU', role: 'MO', world: 'ThemeChoice', theme: 'C', culture: 'EA', gender: 'M', imageUrl: '/characters/themechoice/monkForge.png' },
-  { id: 43, name: 'Li Wei Faith', species: 'HU', role: 'MO', world: 'ThemeChoice', theme: 'W', culture: 'EA', gender: 'M', imageUrl: '/characters/themechoice/monkFaith.png' },
-  { id: 44, name: 'Edmund Faith', species: 'DB', role: 'PA', world: 'ThemeChoice', theme: 'W', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/paladinFaith.png' },
-  { id: 45, name: 'Edmund Wild', species: 'DB', role: 'PA', world: 'ThemeChoice', theme: 'G', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/paladinWild.png' },
-  { id: 46, name: 'Kwami Forge', species: 'HO', role: 'RA', world: 'ThemeChoice', theme: 'C', culture: 'AF', gender: 'M', imageUrl: '/characters/themechoice/rangerForge.png' },
-  { id: 47, name: 'Kwami Wild', species: 'HO', role: 'RA', world: 'ThemeChoice', theme: 'G', culture: 'AF', gender: 'M', imageUrl: '/characters/themechoice/rangerWild.png' },
-  { id: 48, name: 'Callum Book', species: 'HA', role: 'RO', world: 'ThemeChoice', theme: 'U', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/rogueBook.png' },
-  { id: 49, name: 'Callum Forge', species: 'HA', role: 'RO', world: 'ThemeChoice', theme: 'C', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/rogueForge.png' },
-  { id: 50, name: 'Callum Song', species: 'HA', role: 'RO', world: 'ThemeChoice', theme: 'B', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/rogueSong.png' },
-  { id: 51, name: 'Lin Book', species: 'HU', role: 'SO', world: 'ThemeChoice', theme: 'U', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/sorcererBook.png' },
-  { id: 52, name: 'Lin Storm', species: 'HU', role: 'SO', world: 'ThemeChoice', theme: 'R', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/sorcererStorm.png' },
-  { id: 53, name: 'Lin Song', species: 'HU', role: 'SO', world: 'ThemeChoice', theme: 'B', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/sorcererSong.png' },
-  { id: 54, name: 'Arjun Song', species: 'HU', role: 'WA', world: 'ThemeChoice', theme: 'B', culture: 'SA', gender: 'M', imageUrl: '/characters/themechoice/warlockSong.png' },
-  { id: 55, name: 'Arjun Storm', species: 'HU', role: 'WA', world: 'ThemeChoice', theme: 'R', culture: 'SA', gender: 'M', imageUrl: '/characters/themechoice/warlockStorm.png' },
-  { id: 56, name: 'Reina Book', species: 'EL', role: 'WI', world: 'ThemeChoice', theme: 'U', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/wizardBook.png' },
-  { id: 57, name: 'Reina Storm', species: 'EL', role: 'WI', world: 'ThemeChoice', theme: 'R', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/wizardStorm.png' },
+  { id: 26, name: 'Isla (B)', species: 'HU', role: 'AR', world: 'ThemeChoice', theme: 'U', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/artificerBook.png' },
+  { id: 27, name: 'Isla (Fo)', species: 'HU', role: 'AR', world: 'ThemeChoice', theme: 'C', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/artificerForge.png' },
+  { id: 28, name: 'Boris (St)', species: 'DW', role: 'BB', world: 'ThemeChoice', theme: 'R', culture: 'EE', gender: 'M', imageUrl: '/characters/themechoice/barbarianStorm.png' },
+  { id: 29, name: 'Boris (W)', species: 'DW', role: 'BB', world: 'ThemeChoice', theme: 'G', culture: 'EE', gender: 'M', imageUrl: '/characters/themechoice/barbarianWild.png' },
+  { id: 30, name: 'Adowa (B)', species: 'HA', role: 'BD', world: 'ThemeChoice', theme: 'U', culture: 'AF', gender: 'F', imageUrl: '/characters/themechoice/bardBook.png' },
+  { id: 31, name: 'Adowa (So)', species: 'HA', role: 'BD', world: 'ThemeChoice', theme: 'B', culture: 'AF', gender: 'F', imageUrl: '/characters/themechoice/bardSong.png' },
+  { id: 32, name: 'Adowa (W)', species: 'HA', role: 'BD', world: 'ThemeChoice', theme: 'G', culture: 'AF', gender: 'F', imageUrl: '/characters/themechoice/bardWild.png' },
+  { id: 33, name: 'Sorina (Fa)', species: 'TI', role: 'CL', world: 'ThemeChoice', theme: 'W', culture: 'EE', gender: 'F', imageUrl: '/characters/themechoice/clericFaith.png' },
+  { id: 34, name: 'Sorina (So)', species: 'TI', role: 'CL', world: 'ThemeChoice', theme: 'B', culture: 'EE', gender: 'F', imageUrl: '/characters/themechoice/clericSong.png' },
+  { id: 35, name: 'Kavya (Fa)', species: 'TI', role: 'DR', world: 'ThemeChoice', theme: 'W', culture: 'SA', gender: 'F', imageUrl: '/characters/themechoice/druidFaith.png' },
+  { id: 36, name: 'Kavya (St)', species: 'TI', role: 'DR', world: 'ThemeChoice', theme: 'R', culture: 'SA', gender: 'F', imageUrl: '/characters/themechoice/druidStorm.png' },
+  { id: 37, name: 'Kavya (W)', species: 'TI', role: 'DR', world: 'ThemeChoice', theme: 'G', culture: 'SA', gender: 'F', imageUrl: '/characters/themechoice/druidWild.png' },
+  { id: 38, name: 'Rowena (Fa)', species: 'HO', role: 'FI', world: 'ThemeChoice', theme: 'W', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/fighterFaith.png' },
+  { id: 39, name: 'Rowena (St)', species: 'HO', role: 'FI', world: 'ThemeChoice', theme: 'R', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/fighterStorm.png' },
+  { id: 40, name: 'Rowena (Fo)', species: 'HO', role: 'FI', world: 'ThemeChoice', theme: 'C', culture: 'WE', gender: 'F', imageUrl: '/characters/themechoice/fighterForge.png' },
+  { id: 41, name: 'Li Wei (B)', species: 'HU', role: 'MO', world: 'ThemeChoice', theme: 'U', culture: 'EA', gender: 'M', imageUrl: '/characters/themechoice/monkBook.png' },
+  { id: 42, name: 'Li Wei (Fo)', species: 'HU', role: 'MO', world: 'ThemeChoice', theme: 'C', culture: 'EA', gender: 'M', imageUrl: '/characters/themechoice/monkForge.png' },
+  { id: 43, name: 'Li Wei (Fa)', species: 'HU', role: 'MO', world: 'ThemeChoice', theme: 'W', culture: 'EA', gender: 'M', imageUrl: '/characters/themechoice/monkFaith.png' },
+  { id: 44, name: 'Edmund (Fa)', species: 'DB', role: 'PA', world: 'ThemeChoice', theme: 'W', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/paladinFaith.png' },
+  { id: 45, name: 'Edmund (W)', species: 'DB', role: 'PA', world: 'ThemeChoice', theme: 'G', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/paladinWild.png' },
+  { id: 46, name: 'Kwami (Fo)', species: 'HO', role: 'RA', world: 'ThemeChoice', theme: 'C', culture: 'AF', gender: 'M', imageUrl: '/characters/themechoice/rangerForge.png' },
+  { id: 47, name: 'Kwami (W)', species: 'HO', role: 'RA', world: 'ThemeChoice', theme: 'G', culture: 'AF', gender: 'M', imageUrl: '/characters/themechoice/rangerWild.png' },
+  { id: 48, name: 'Callum (B)', species: 'HA', role: 'RO', world: 'ThemeChoice', theme: 'U', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/rogueBook.png' },
+  { id: 49, name: 'Callum (Fo)', species: 'HA', role: 'RO', world: 'ThemeChoice', theme: 'C', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/rogueForge.png' },
+  { id: 50, name: 'Callum (So)', species: 'HA', role: 'RO', world: 'ThemeChoice', theme: 'B', culture: 'WE', gender: 'M', imageUrl: '/characters/themechoice/rogueSong.png' },
+  { id: 51, name: 'Lin (B)', species: 'HU', role: 'SO', world: 'ThemeChoice', theme: 'U', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/sorcererBook.png' },
+  { id: 52, name: 'Lin (St)', species: 'HU', role: 'SO', world: 'ThemeChoice', theme: 'R', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/sorcererStorm.png' },
+  { id: 53, name: 'Lin (So)', species: 'HU', role: 'SO', world: 'ThemeChoice', theme: 'B', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/sorcererSong.png' },
+  { id: 54, name: 'Arjun (So)', species: 'HU', role: 'WA', world: 'ThemeChoice', theme: 'B', culture: 'SA', gender: 'M', imageUrl: '/characters/themechoice/warlockSong.png' },
+  { id: 55, name: 'Arjun (St)', species: 'HU', role: 'WA', world: 'ThemeChoice', theme: 'R', culture: 'SA', gender: 'M', imageUrl: '/characters/themechoice/warlockStorm.png' },
+  { id: 56, name: 'Reina (B)', species: 'EL', role: 'WI', world: 'ThemeChoice', theme: 'U', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/wizardBook.png' },
+  { id: 57, name: 'Reina (St)', species: 'EL', role: 'WI', world: 'ThemeChoice', theme: 'R', culture: 'EA', gender: 'F', imageUrl: '/characters/themechoice/wizardStorm.png' },
 
   //{ id: 58, name: 'Bhavani', species: 'HO', role: 'DR', world: 'PairHeros', theme: 'BG', culture: 'SA', gender: 'F', imageUrl: '/characters/pairheros/bhavani.png' },
   { id: 59, name: 'Drazhul', species: 'DB', role: 'BB',world: 'PairHeros', theme: 'RG', culture: 'EE', gender: 'F', imageUrl: '/characters/pairheros/drazhul.png' },
@@ -296,13 +330,13 @@ const RAW_CHARACTERS = [
   { id: 138, name: 'Abena', species: 'HE', role: 'CL', world: 'FourColor', theme: 'WB', culture: 'AF', gender: 'F', imageUrl: '/characters/fourcolor/kharadunCleric.png' },
   { id: 139, name: 'Samba', species: 'HO', role: 'RA', world: 'FourColor', theme: 'RG', culture: 'AF', gender: 'M', imageUrl: '/characters/fourcolor/kharadunRanger.png' },
   //{ id: 140, name: 'Mara', species: 'DW', role: 'RA', world: 'FourColor', theme: 'BG', culture: 'WE', gender: 'F', imageUrl: '/characters/fourcolor/mara.png' },
-  //{ id: 141, name: 'Mei', species: 'HU', role: 'MO', world: 'FourColor', theme: 'WR', culture: 'EA', gender: 'F', imageUrl: '/characters/fourcolor/mei.png' },
+  //{ id: 141, name: 'Mei', species: 'HU', role: 'MO', world: 'FourColor', theme: 'RW', culture: 'EA', gender: 'F', imageUrl: '/characters/fourcolor/mei.png' },
   //{ id: 142, name: 'Oren', species: 'DW', role: 'FI', world: 'FourColor', theme: 'WB', culture: 'EE', gender: 'M', imageUrl: '/characters/fourcolor/oren.png' },
   //{ id: 143, name: 'Ren', species: 'HU', role: 'WI', world: 'FourColor', theme: 'WU', culture: 'EA', gender: 'F', imageUrl: '/characters/fourcolor/ren.png' },
-  //{ id: 144, name: 'Samira', species: 'HU', role: 'CL', world: 'FourColor', theme: 'WG', culture: 'SA', gender: 'F', imageUrl: '/characters/fourcolor/samira.png' },
+  //{ id: 144, name: 'Samira', species: 'HU', role: 'CL', world: 'FourColor', theme: 'GW', culture: 'SA', gender: 'F', imageUrl: '/characters/fourcolor/samira.png' },
   //{ id: 145, name: 'Sarnai', species: 'HU', role: 'RA', world: 'FourColor', theme: 'RG', culture: 'EA', gender: 'M', imageUrl: '/characters/fourcolor/sarnai.png' },
   //{ id: 146, name: 'Seraphine', species: 'HU', role: 'PA', world: 'FourColor', theme: 'WB', culture: 'WE', gender: 'F', imageUrl: '/characters/fourcolor/seraphine.png' },
-  //{ id: 147, name: 'Talia', species: 'HU', role: 'FI', world: 'FourColor', theme: 'WR', culture: 'EE', gender: 'F', imageUrl: '/characters/fourcolor/talia.png' },
+  //{ id: 147, name: 'Talia', species: 'HU', role: 'FI', world: 'FourColor', theme: 'RW', culture: 'EE', gender: 'F', imageUrl: '/characters/fourcolor/talia.png' },
   //{ id: 148, name: 'Taren', species: 'HU', role: 'DR', world: 'FourColor', theme: 'GU', culture: 'WE', gender: 'M', imageUrl: '/characters/fourcolor/taren.png' },
   { id: 149, name: 'Ragnar', species: 'DB', role: 'BB', world: 'FourColor', theme: 'BR', culture: 'WE', gender: 'M', imageUrl: '/characters/fourcolor/varkhassaBarbarian.png' },
   { id: 150, name: 'Niamh', species: 'DB', role: 'DR', world: 'FourColor', theme: 'GU', culture: 'WE', gender: 'F', imageUrl: '/characters/fourcolor/varkhassaDruid.png' },
